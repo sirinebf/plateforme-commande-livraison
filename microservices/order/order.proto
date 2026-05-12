@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+package order;
+
+service OrderService {
+  rpc CreateOrder (CreateOrderRequest) returns (Order);
+  rpc GetOrder (GetOrderRequest) returns (Order);
+  rpc UpdateOrderStatus (UpdateOrderStatusRequest) returns (Order);
+  rpc ListOrders (ListOrdersRequest) returns (OrderList);
+}
+
+message CreateOrderRequest {
+  string customer_id = 1;
+  repeated string items = 2;
+  double total = 3;
+}
+
+message GetOrderRequest { string id = 1; }
+message UpdateOrderStatusRequest {
+  string id = 1;
+  string status = 2;
+}
+message ListOrdersRequest { string customer_id = 1; }
+
+message Order {
+  string id = 1;
+  string customer_id = 2;
+  repeated string items = 3;
+  double total = 4;
+  string status = 5;
+  string created_at = 6;
+}
+
+message OrderList { repeated Order orders = 1; }

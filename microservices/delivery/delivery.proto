@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package delivery;
+
+service DeliveryService {
+  rpc CreateDelivery (CreateDeliveryRequest) returns (Delivery);
+  rpc GetDelivery (GetDeliveryRequest) returns (Delivery);
+  rpc UpdateDeliveryStatus (UpdateDeliveryStatusRequest) returns (Delivery);
+}
+
+message CreateDeliveryRequest {
+  string order_id = 1;
+  string customer_id = 2;
+  string address = 3;
+}
+
+message GetDeliveryRequest { string order_id = 1; }
+message UpdateDeliveryStatusRequest {
+  string order_id = 1;
+  string status = 2;   // pending, assigned, picked, delivered
+}
+
+message Delivery {
+  string order_id = 1;
+  string customer_id = 2;
+  string address = 3;
+  string status = 4;
+  string assigned_delivery_person_id = 5;
+  string updated_at = 6;
+}

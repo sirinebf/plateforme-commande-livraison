@@ -1,0 +1,47 @@
+type User {
+  id: ID!
+  name: String!
+  email: String!
+  role: String!
+}
+
+type Order {
+  id: ID!
+  customer_id: ID!
+  items: [String!]!
+  total: Float!
+  status: String!
+  created_at: String!
+}
+
+type Delivery {
+  order_id: ID!
+  customer_id: ID!
+  address: String!
+  status: String!
+  assigned_delivery_person_id: String
+  updated_at: String!
+}
+
+type OrderWithDelivery {
+  order: Order!
+  delivery: Delivery
+}
+
+type Query {
+  user(id: ID!): User
+  users: [User!]!
+  order(id: ID!): Order
+  orders(customer_id: ID): [Order!]!
+  delivery(orderId: ID!): Delivery
+  orderWithDelivery(orderId: ID!): OrderWithDelivery
+}
+
+type Mutation {
+  createUser(name: String!, email: String!, role: String!): User!
+  updateUser(id: ID!, name: String!, email: String!): User!
+  deleteUser(id: ID!): Boolean!
+  createOrder(customer_id: ID!, items: [String!]!, total: Float!): Order!
+  updateOrderStatus(id: ID!, status: String!): Order!
+  updateDeliveryStatus(orderId: ID!, status: String!): Delivery!
+}
