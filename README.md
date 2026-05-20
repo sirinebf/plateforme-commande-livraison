@@ -8,7 +8,7 @@
 - Bases de données : SQLite3 (User, Order), RxDB (Delivery)
 
 ## Schéma d'architecture
-(Insérez ici un schéma - vous pouvez le dessiner sur https://app.diagrams.net/ et exporter en image)
+![Architecture](./images/architecture.png)
 
 ## Technologies utilisées
 - Node.js
@@ -19,6 +19,7 @@
 - SQLite3, RxDB
 
 ## Installation et exécution
+
 
 ### Prérequis
 - Node.js v18+
